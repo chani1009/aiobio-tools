@@ -1,0 +1,9 @@
+{
+  "name": "linkdens-cardnews",
+  "version": "0.1.0",
+  "description": "LINK DENS dental cardnews generator — .docx briefs to dual KR (한국 정서) + EN (미국 정서) Instagram cardnews series, each with distinct layouts, palettes, and gpt-image-2 generated visuals.",
+  "author": {
+    "name": "yunhyejin"
+  },
+  "keywords": ["cardnews", "dental", "instagram", "linkdens", "infographic", "docx"]
+}

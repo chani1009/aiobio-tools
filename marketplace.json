@@ -1,0 +1,18 @@
+{
+  "name": "aiobio-tools",
+  "owner": {
+    "name": "AIOBIO",
+    "email": "hjyoon1009@aiobio.co.kr"
+  },
+  "description": "AIOBIO group dental & healthcare tools for Claude Code",
+  "plugins": [
+    {
+      "name": "linkdens-cardnews",
+      "source": "./linkdens-cardnews",
+      "description": "LINK DENS dental cardnews generator — .docx briefs to dual KR + EN Instagram cardnews series, each with distinct layouts, palettes, and gpt-image-2 generated visuals.",
+      "version": "0.1.0",
+      "category": "content",
+      "keywords": ["cardnews", "dental", "instagram", "linkdens", "infographic", "docx"]
+    }
+  ]
+}
