@@ -1,18 +1,23 @@
 {
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "aiobio-tools",
+  "description": "AIOBIO group dental & healthcare tools for Claude Code",
   "owner": {
     "name": "AIOBIO",
     "email": "hjyoon1009@aiobio.co.kr"
   },
-  "description": "AIOBIO group dental & healthcare tools for Claude Code",
   "plugins": [
     {
       "name": "linkdens-cardnews",
-      "source": "./linkdens-cardnews",
       "description": "LINK DENS dental cardnews generator — .docx briefs to dual KR + EN Instagram cardnews series, each with distinct layouts, palettes, and gpt-image-2 generated visuals.",
       "version": "0.1.0",
+      "author": {
+        "name": "LINK DENS",
+        "email": "hjyoon1009@aiobio.co.kr"
+      },
       "category": "content",
-      "keywords": ["cardnews", "dental", "instagram", "linkdens", "infographic", "docx"]
+      "keywords": ["cardnews", "dental", "instagram", "linkdens", "infographic", "docx"],
+      "source": "./linkdens-cardnews"
     }
   ]
 }
