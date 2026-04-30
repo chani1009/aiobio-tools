@@ -193,6 +193,59 @@ SVG는 viewBox 중심이 박스 중심에 정확히 정렬된다. 다른 심볼�
 3. **좌·우 layout 정책 통일**: 둘 다 `space-between`이거나 둘 다 `center`로
 4. **콘텐츠 자체 늘리기**: 우측에 보조 요소(작은 캡션·배지·아이콘) 한두 개 추가해 cluster 높이를 좌측과 비슷하게
 
+### 수직(상·하) 무게 균형 — 3-section 카드 분배 (Critical)
+헤더(타이틀) + 본문(항목/이미지/텍스트 블록) + 푸터(브랜드·페이지) 구조의 카드에서 본문 블록은 **헤더와 푸터 사이의 잔여 공간 중앙**에 배치한다. 그렇지 않으면 본문이 헤더 바로 아래로 쏠려 카드가 "위로 무거운(top-heavy)" 인상을 준다.
+
+**증상**:
+- 마지막 본문 항목과 푸터 사이에 100px 이상의 빈 공간
+- 헤더 ↔ 첫 항목 간격은 좁고, 마지막 항목 ↔ 푸터 간격은 넓음
+- 카드 전체 시선이 위쪽 1/3에만 몰림
+
+**원인**:
+- `body`(또는 root 컨테이너)에 `padding: 60px`만 주고 수직 분배 정책(`justify-content`, `grid-template-rows`) 없음
+- 자식 요소가 기본 흐름에 따라 위에서부터 차곡차곡 쌓임
+
+**해결 (둘 중 택1, 권장은 1번)**:
+
+1. **flex column + 본문에 `flex: 1` + `justify-content: center`**
+   ```css
+   body {
+     display: flex; flex-direction: column;
+     width: 1080px; height: 1080px;
+     padding: 60px;
+   }
+   .header { /* 상단 고정 영역 */ }
+   .body {
+     flex: 1;
+     display: flex; flex-direction: column;
+     justify-content: center;   /* 잔여 공간 vertical center */
+     gap: 20px;                 /* 항목 간 간격 */
+   }
+   .footer { margin-top: auto; }
+   ```
+
+2. **grid-template-rows로 명시 분배**
+   ```css
+   body {
+     display: grid;
+     grid-template-rows: auto 1fr auto;
+     row-gap: 24px;
+     padding: 60px;
+   }
+   .body { align-self: center; }
+   ```
+
+**적용 대상**:
+- 항목/리스트형 카드 (3-step, 4-tip, 비교표, FAQ 리스트 등)
+- 헤더 + 단일 비주얼 + 푸터 카드
+- 풀 블리드 강조 카드는 제외 (의도적 위/아래 쏠림은 OK)
+
+**검수 체크포인트** (카드 렌더 후 PNG 시각 확인):
+- 헤더 하단 ↔ 첫 본문 항목 상단 거리 **A**
+- 마지막 본문 항목 하단 ↔ 푸터 상단 거리 **B**
+- |A − B| ≤ 40px 이어야 균형. 차이가 100px 이상이면 → 위 패턴으로 재작성
+- 빠른 확인: 카드 가로 중앙선을 가로지르는 위치에 본문 블록의 시각 중심이 오는지
+
 ### 아이콘 사용 원칙 (Critical)
 본문 카드 안 작은 아이콘은 **반드시 한눈에 컨셉이 인식**되어야 한다. 즉흥적으로 그린 추상 도형 조합은 금지.
 
