@@ -22,7 +22,7 @@ Claude Code에서:
 
 ```bash
 # 1. marketplace 등록 (한 번만)
-/plugin marketplace add aiobio/aiobio-tools
+/plugin marketplace add chani1009/aiobio-tools
 
 # 2. 원하는 plugin 설치
 /plugin install linkdens-cardnews@aiobio-tools
@@ -46,4 +46,4 @@ AIOBIO 그룹 내부 도구이지만, 의료·치과 콘텐츠 자동화에 관�
 
 ---
 
-Made by **AIOBIO** · Maintained by [@yunhyejin](https://github.com/yunhyejin)
+Made by **AIOBIO** · Maintained by [@chani1009](https://github.com/chani1009)

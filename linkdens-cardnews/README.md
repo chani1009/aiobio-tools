@@ -111,4 +111,4 @@ linkdens-cardnews/
 
 ---
 
-Made by **LINK DENS** (AIOBIO group) · Maintained by [@yunhyejin](https://github.com/yunhyejin)
+Made by **LINK DENS** (AIOBIO group) · Maintained by [@chani1009](https://github.com/chani1009)
