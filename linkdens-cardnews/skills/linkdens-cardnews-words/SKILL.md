@@ -48,16 +48,16 @@ description: LINK DENS 치과 카드뉴스를 .docx 기획서 1개에서 자동 
 
 ---
 
-## 본문 아이콘 4-tier 시스템
+## 본문 아이콘 3-tier 시스템
 
-본문 카드 안 작은 아이콘은 다음 우선순위로 선택 (즉흥 SVG path 그리기 금지):
+본문 카드 안 작은 아이콘은 다음 우선순위로 선택. **dental 컨셉은 인라인 SVG path로 다루지 않는다 — 자산 또는 codex PNG만**.
 
 | Tier | 컨셉 | 출처 |
 |---|---|---|
-| 1 | 일반 컨셉 (시계·체크·화살표·라벨·검색·경고 등) | Lucide Icons |
-| 2a | dental 컨셉 (치아·교정·임플란트·크라운·칫솔·인물 등) | **사용자 제공 자산** ⭐ — `references/assets-catalog.md` |
-| 2b | 자산에 없는 단순 dental 컨셉 (잇몸 단면·세균·코골이 등) | `references/dental-icons.md` 큐레이션 path |
-| 2c | 자산·라이브러리 모두 없는 깊은 해부학 (편도·연구개·기도 단면 등) | codex로 작은 플랫 PNG 아이콘 생성 |
+| 1 | 일반 컨셉 (시계·체크·화살표·라벨·검색·경고 등) | Lucide Icons (path 카피 OK) |
+| 2a | dental 컨셉 — 자산에 있음 (치아·임플란트·크라운·칫솔·잇몸 출혈·로고 등) | **사용자 제공 자산 56개** ⭐ — `references/assets-catalog.md` |
+| 2b | dental 컨셉 — 자산에 없음 (혀·세균·치약·편도·기도 등) | **codex로 작은 line-art PNG 생성** — `references/icons.md` "codex 본문 아이콘 생성" |
+| 2c | codex 실패 또는 컨셉 너무 복잡 | 아이콘 빼기 — 큰 번호·컬러 박스로 시각 위계 |
 
 상세 가이드: `references/icons.md`
 
@@ -76,14 +76,13 @@ description: LINK DENS 치과 카드뉴스를 .docx 기획서 1개에서 자동 
 ## 워크플로우
 
 ### Step 0 — 시작 전: 참고 문서 읽기
-처음 호출 시 다음 7개를 모두 읽는다 (한 번에 같이):
+처음 호출 시 다음 6개를 모두 읽는다 (한 번에 같이):
 - `references/kr-vs-en.md`
 - `references/variation.md`
 - `references/design-principles.md`
 - `references/image-gen.md`
 - `references/icons.md`
 - `references/assets-catalog.md`
-- `references/dental-icons.md`
 
 ### Step 1 — 기획서 파싱
 ```bash
@@ -116,10 +115,10 @@ JSON으로 본문 구조가 출력된다. 이걸로:
 2. **변주 결정** — 직전 카드와 어떤 축에서 다르게 갈지 (`variation.md`의 4축)
 3. **아이콘 컨셉 결정** (아이콘 슬롯이 있는 카드만)
    - 카드 메시지의 핵심 명사 추출 (사물·부위·도구) — 카테고리(연령·단계·번호)가 아니라
-   - assets-catalog.md → dental-icons.md → Lucide 순으로 검색
-   - **dental 컨셉이면 새로 그리지 않는다** — 자산/dental-icons.md/codex/아이콘 빼기 중 1개만 선택. 라이브러리에 없으면 `references/icons.md` "폴백 체인" 따른다 (자산 그대로 / codex / 아이콘 빼기)
+   - 출처 결정 순서: 일반 컨셉이면 **Lucide** (Tier 1) → dental 컨셉이면 **assets-catalog.md** (Tier 2a) → 자산에 없으면 **codex로 작은 line-art PNG 생성** (Tier 2b) → codex 실패하거나 컨셉 너무 복잡하면 **아이콘 빼기** (Tier 2c)
+   - **dental 컨셉을 인라인 SVG path로 다루지 않는다** — 모델이 새로 그리든 외부 라이브러리 path를 카피해 인라인 임베드하든 모두 금지. dental 컨셉은 항상 외부 파일(자산 또는 codex 생성 PNG)로
    - 1초 인식 테스트 통과 확인. 추상 도형으로 컨셉을 "암시"하지 말 것
-   - 자세히는 `references/icons.md`의 "메시지 매핑" + 4-tier 참고
+   - 자세히는 `references/icons.md`의 "메시지 매핑" + 3-tier 참고
 4. **이미지 필요 시 생성** — gpt-image-2 호출 (`image-gen.md`)
 5. **HTML+CSS 작성** — 카드 한 장용. 임시 폴더에 저장:
    ```
@@ -141,7 +140,7 @@ JSON으로 본문 구조가 출력된다. 이걸로:
   * 각 카드 아이콘이 카드 메시지(주제)의 핵심 명사를 그렸는가? (카테고리·연령·번호가 아니라)
   * 카드 텍스트 가리고 아이콘만 보고 1초 안에 컨셉 추측 가능한가?
   * 한 시리즈 안 같은 슬롯의 아이콘들이 같은 메시지 카테고리(예: 칫솔 4종 vs 치아 4종)인가?
-  * 즉흥 인라인 SVG path가 있다면 자산/Lucide/dental-icons.md로 교체
+  * 본문에 인라인 SVG dental path가 있다면 → 자산(Tier 2a) 또는 codex 생성 PNG(Tier 2b)로 교체. 절대 인라인 path 유지하지 말 것
 
 ### Step 5 — 두 시리즈 비교 검수
 KR과 EN을 나란히 보고:
@@ -304,8 +303,7 @@ LINK DENS 로고를 카드에 표기할 때는 **반드시 SVG 로고 파일을 
 - 사용자 확인 없이 다른 폴더에 저장
 - 한 단어·어절을 중간에서 끊는 줄바꿈 만들기 (예: "번식 / 하는", "Toot / hbrush") — `references/design-principles.md`의 "의미 단위 줄바꿈" 참고
 - **docx 폴더명·파일명의 일련번호를 카드에 표시하기** (예: 폴더가 `24_칫솔에서…`라고 해서 "No. 24", "Issue 24", "24편", "№ 24" 등을 카드에 넣지 않는다 — 이 번호는 사용자 파일 관리용 인덱스일 뿐 콘텐츠가 아니다)
-- **본문 아이콘을 즉흥 인라인 SVG로 그리기** — 24×24에 추상 도형 조합으로 의료 컨셉을 "암시"하지 말 것 (예: 두 원으로 편도, 곡선으로 혀). Lucide Icons 또는 `references/dental-icons.md` 라이브러리에서 가져온다. 필요한 dental 아이콘이 라이브러리에 없으면 정교하게 그린 후 dental-icons.md에 추가해 다음 시리즈에서 재사용. 자세한 룰은 `references/icons.md` 참고
+- **dental 컨셉을 인라인 SVG path로 다루기** ⭐⭐ — 모델이 새로 그리든, 외부 라이브러리 path를 카피해 인라인 임베드하든 모두 금지. dental 컨셉(치아·혀·잇몸·세균·칫솔·치약·편도·기도 등)은 **자산 56개 또는 codex 생성 PNG**로만 처리. 자세한 룰·codex 호출 명령은 `references/icons.md` 참고
 - **3-section 카드에서 본문을 위쪽에 쏠리게 두기** — `body`에 `padding`만 주고 `justify-content`/`grid-template-rows`로 수직 분배 정책을 정하지 않으면 본문이 헤더 바로 아래에 붙고 푸터 위쪽에 큰 빈 공간이 생긴다. `references/design-principles.md`의 "수직(상·하) 무게 균형" 패턴을 따를 것
 - **카드 메시지와 무관한 카테고리를 본문 아이콘으로 사용** — 예: 카드가 "연령별 칫솔 선택"을 다루는데 아이콘은 "아기·어린이·학생·사람"으로 통일. 사람 카테고리는 메시지 핵심 명사가 "사람"일 때만 사용. 그 외엔 메시지의 핵심 명사(칫솔·치아·모 등)를 그린다. `references/icons.md`의 "메시지 매핑" 참고
-- **dental 컨셉을 인라인 SVG path로 직접 그리기** ⭐ — 단순 칫솔·치아·모 모양이라도. 모델이 dental path를 그리면 거의 항상 1초 인식 실패. 라이브러리에서 가져오는 게 아니라면 `references/icons.md` "폴백 체인" 따른다 (자산 그대로 / codex / 아이콘 빼기)
 - **본문·CTA에 "LINK DENS" / "링크덴스"를 호출 동사와 함께 넣기** ⭐ — "~로 연락 주세요", "~를 찾아주세요", "Reach LINK DENS", "LINK DENS와 함께" 같은 광고성 멘트 금지. "치과 전문의에게 문의하세요", "See your dentist" 같은 **일반·중립 톤**으로. 푸터의 로고 SVG는 브랜드 표시이므로 OK. 자세히는 "## 카피 룰" 섹션 참고

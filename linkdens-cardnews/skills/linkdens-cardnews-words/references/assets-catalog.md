@@ -125,19 +125,21 @@ CSS는 컨테이너에 `max-width`/`max-height` 또는 자연스러운 flex 사�
 
 자산 폴더에 적합한 일러스트가 없는 경우:
 
-1. `references/dental-icons.md` 큐레이션 path 사용 (혀·연구개·턱·편도·기도·세균 등)
-2. `references/icons.md` 의 Lucide 매핑 사용 (시계·체크·화살표·라벨 등 일반 컨셉)
-3. codex로 작은 플랫 PNG 아이콘 생성 (256~512px) — 자산에도 없고 라이브러리에도 없는 경우 (편도·연구개 같은 깊은 해부학)
+1. **일반 컨셉**(시계·체크·화살표·라벨 등)이면 → `references/icons.md`의 Lucide 매핑 (Tier 1)
+2. **dental 컨셉**(혀·세균·치약·편도·기도 등)이면 → **codex로 작은 line-art PNG 생성** (Tier 2b — `references/icons.md`의 "codex 본문 아이콘 생성")
+3. codex 실패 또는 컨셉이 너무 복잡(편도·기도 단면 등 깊은 해부학)이면 → **아이콘 빼기** (Tier 2c — 큰 번호·컬러 박스로 시각 위계)
 
-**자산에 없어 fallback 필요한 주요 컨셉**:
+⛔ **인라인 SVG path로 dental 컨셉을 그리거나 외부 path를 카피해 임베드하지 않는다** — 1초 인식 실패 빈도가 매우 높음. dental 컨셉은 항상 외부 파일(자산 또는 codex 생성 PNG)로.
+
+**자산에 없어 codex 생성이 필요한 주요 컨셉**:
 - 편도 (tonsils)
 - 연구개·목젖 (soft palate, uvula)
-- 혀 단면 (tongue cross-section)
+- 혀·혀 단면 (tongue, tongue cross-section)
 - 기도 단면 (airway cross-section)
 - 턱 옆모습 (jaw side profile)
 - 세균·플라크 (bacteria, plaque)
 - 코골이·수면 (snoring, sleeping)
-- 체중·비만 (Lucide `scale`)
+- 치약 튜브 (toothpaste tube)
 
 ---
 
@@ -155,9 +157,9 @@ CSS는 컨테이너에 `max-width`/`max-height` 또는 자연스러운 flex 사�
 
 다음 시리즈에서 dental 컨셉이 등장하면:
 
-1. **먼저 이 카탈로그 검색** — 적합한 자산이 있으면 직접 임베드
-2. **없으면 dental-icons.md** — 자산에 없는 단순 해부학·상태 (혀·잇몸 등)
-3. **그래도 없으면 codex** — 깊은 해부학 (편도·연구개·기도)
-4. **일반 컨셉(시계·체크 등)은 항상 Lucide**
+1. **먼저 이 카탈로그 검색** — 적합한 자산이 있으면 직접 임베드 (Tier 2a)
+2. **없으면 codex로 작은 line-art PNG 생성** — Tier 2b (`references/icons.md`)
+3. **codex 실패 또는 컨셉 너무 복잡하면 → 아이콘 빼기** (Tier 2c)
+4. **일반 컨셉(시계·체크 등)은 항상 Lucide** (Tier 1)
 
-손으로 즉흥적으로 SVG path 그리는 방식은 더 이상 사용하지 않는다.
+⛔ **인라인 SVG로 dental 컨셉을 그리거나 외부 path를 카피해 임베드하지 않는다** — 라이브러리 path 카피도 금지.

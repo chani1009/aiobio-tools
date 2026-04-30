@@ -255,11 +255,11 @@ SVG는 viewBox 중심이 박스 중심에 정확히 정렬된다. 다른 심볼�
    - 시계·체크·방패·라벨·화살표·검색·문서·달력·경고·사용자 등
    - SVG 페이지에서 path 복사 → 인라인 임베드, stroke 색만 카드 팔레트로 변경
 
-2. **Tier 2 · 치과/의료 전문 컨셉은 dental icon set**
-   - 치아·잇몸·혀·연구개·턱·편도·기도·MAD 장치 등
-   - `references/dental-icons.md`의 큐레이션된 라이브러리에서 복사
-   - viewBox 32×32 또는 48×48 (디테일 표현 가능)
-   - 라이브러리에 없는 컨셉은 그 자리에서 정교하게 그리고 dental-icons.md에 추가
+2. **Tier 2 · 치과/의료 전문 컨셉은 자산 또는 codex 생성 PNG**
+   - **2a · 자산에 있으면 자산 직접 임베드** (`references/assets-catalog.md`)
+   - **2b · 자산에 없으면 codex로 작은 line-art PNG 생성** (`references/icons.md`의 "codex 본문 아이콘 생성")
+   - **2c · codex 실패 또는 컨셉 너무 복잡하면 아이콘 빼기**
+   - ⛔ dental 컨셉을 인라인 SVG path로 다루지 않는다 (모델이 새로 그리든 외부 path 카피든 모두 금지)
 
 3. **Tier 3 · hero/feature는 codex 유지**
    - 표지의 대형 일러스트, 강조 카드 풍경 등은 지금처럼 codex 생성

@@ -86,7 +86,7 @@
 - [ ] 색 박스 안 심볼(+, ×, →, ↑)은 SVG로 그렸다 (텍스트 글자 X — "박스 안 심볼 정렬" 참고)
 - [ ] 좌·우 분할 카드에서 시각 무게가 한쪽으로 쏠리지 않는다 (장식·padding·layout 정책 균형 — "좌·우 분할 카드의 시각 무게 균형" 참고)
 - [ ] 직전 시리즈의 cover와 비교했을 때, hero 일러스트 스타일·레이아웃이 명백히 다르다 (KR이라도 매 시리즈 다양화 — `references/kr-vs-en.md`의 "KR 안에서도 시리즈마다 스타일을 다양화" 참고)
-- [ ] 본문 아이콘이 1초 안에 인식된다 (자산·Lucide·dental-icons.md 우선 사용 — 추상 도형 조합으로 의료 컨셉 암시 금지). **인식 안 되는 어색한 아이콘은 차라리 빼고 숫자·컬러·타이포 위계로 대체** — `references/icons.md` Tier 2c 참고
+- [ ] 본문 아이콘이 1초 안에 인식된다 — Lucide(일반 컨셉) / 자산(dental, Tier 2a) / codex 생성 PNG(dental 자산 없음, Tier 2b) 중 하나로만 처리. dental 컨셉을 인라인 SVG로 그리거나 외부 path를 카피해 임베드한 케이스 0건 확인. **인식 안 되는 어색한 아이콘은 차라리 빼고 숫자·컬러·타이포 위계로 대체** — `references/icons.md` Tier 2c 참고
 - [ ] **한 카드 안 모든 아이콘이 같은 비주얼 카테고리** (Stroke line icon vs Illustrated asset) — 컬러 자산 PNG와 단색 line icon을 한 카드 안에 섞지 말 것 — `references/icons.md` "시각 톤 일관성" 참고
 
 체크 실패 항목이 있으면 그 카드를 다시 그린다.
