@@ -117,6 +117,7 @@ JSON으로 본문 구조가 출력된다. 이걸로:
 3. **아이콘 컨셉 결정** (아이콘 슬롯이 있는 카드만)
    - 카드 메시지의 핵심 명사 추출 (사물·부위·도구) — 카테고리(연령·단계·번호)가 아니라
    - assets-catalog.md → dental-icons.md → Lucide 순으로 검색
+   - **dental 컨셉이면 새로 그리지 않는다** — 자산/dental-icons.md/codex/아이콘 빼기 중 1개만 선택. 라이브러리에 없으면 `references/icons.md` "폴백 체인" 따른다 (자산 그대로 / codex / 아이콘 빼기)
    - 1초 인식 테스트 통과 확인. 추상 도형으로 컨셉을 "암시"하지 말 것
    - 자세히는 `references/icons.md`의 "메시지 매핑" + 4-tier 참고
 4. **이미지 필요 시 생성** — gpt-image-2 호출 (`image-gen.md`)
@@ -283,3 +284,4 @@ LINK DENS 로고를 카드에 표기할 때는 **반드시 SVG 로고 파일을 
 - **본문 아이콘을 즉흥 인라인 SVG로 그리기** — 24×24에 추상 도형 조합으로 의료 컨셉을 "암시"하지 말 것 (예: 두 원으로 편도, 곡선으로 혀). Lucide Icons 또는 `references/dental-icons.md` 라이브러리에서 가져온다. 필요한 dental 아이콘이 라이브러리에 없으면 정교하게 그린 후 dental-icons.md에 추가해 다음 시리즈에서 재사용. 자세한 룰은 `references/icons.md` 참고
 - **3-section 카드에서 본문을 위쪽에 쏠리게 두기** — `body`에 `padding`만 주고 `justify-content`/`grid-template-rows`로 수직 분배 정책을 정하지 않으면 본문이 헤더 바로 아래에 붙고 푸터 위쪽에 큰 빈 공간이 생긴다. `references/design-principles.md`의 "수직(상·하) 무게 균형" 패턴을 따를 것
 - **카드 메시지와 무관한 카테고리를 본문 아이콘으로 사용** — 예: 카드가 "연령별 칫솔 선택"을 다루는데 아이콘은 "아기·어린이·학생·사람"으로 통일. 사람 카테고리는 메시지 핵심 명사가 "사람"일 때만 사용. 그 외엔 메시지의 핵심 명사(칫솔·치아·모 등)를 그린다. `references/icons.md`의 "메시지 매핑" 참고
+- **dental 컨셉을 인라인 SVG path로 직접 그리기** ⭐ — 단순 칫솔·치아·모 모양이라도. 모델이 dental path를 그리면 거의 항상 1초 인식 실패. 라이브러리에서 가져오는 게 아니라면 `references/icons.md` "폴백 체인" 따른다 (자산 그대로 / codex / 아이콘 빼기)
