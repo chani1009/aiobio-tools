@@ -117,6 +117,7 @@ JSON으로 본문 구조가 출력된다. 이걸로:
    - 카드 메시지의 핵심 명사 추출 (사물·부위·도구) — 카테고리(연령·단계·번호)가 아니라
    - 출처 결정 순서: 일반 컨셉이면 **Lucide** (Tier 1) → dental 컨셉이면 **assets-catalog.md** (Tier 2a) → 자산에 없으면 **codex로 작은 line-art PNG 생성** (Tier 2b) → codex 실패하거나 컨셉 너무 복잡하면 **아이콘 빼기** (Tier 2c)
    - **dental 컨셉을 인라인 SVG path로 다루지 않는다** — 모델이 새로 그리든 외부 라이브러리 path를 카피해 인라인 임베드하든 모두 금지. dental 컨셉은 항상 외부 파일(자산 또는 codex 생성 PNG)로
+   - **추상 메시지(다수·시간·경고·안심 등)도 Lucide 우선** — stat 자리에 정확한 % 데이터가 없을 때 빈 텍스트만 두지 말고 `users`/`clock`/`alert-triangle`/`shield`/`check` 등으로 시각화. 가짜 숫자 만들기 금지. 자세히는 icons.md "Stat 자리에 정확한 데이터가 없을 때"
    - 1초 인식 테스트 통과 확인. 추상 도형으로 컨셉을 "암시"하지 말 것
    - 자세히는 `references/icons.md`의 "메시지 매핑" + 3-tier 참고
 4. **이미지 필요 시 생성** — gpt-image-2 호출 (`image-gen.md`)
