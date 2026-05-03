@@ -287,6 +287,61 @@ cover 변형 1(좌·우 분할 + 우측 hero 박스)/변형 4(좌측 텍스트 +
 - KR 가장 긴 어절 7글자(예: "무서우신가요?") → 산출 = (480 − 24) ÷ (7 × 0.5) ≈ **130px**
 - 90% 적용 → 약 117px → **실제 96~104px가 안전**
 
+### 절대 위치 그래픽 ↔ 텍스트 충돌 방지 (Critical)
+
+stripe·block·corner-shape 같은 **절대 위치 그래픽 요소(`position: absolute`)** 와 일반 흐름의 텍스트가 동일 좌표 영역에 놓이면 시각 충돌·가독성 손상 발생. 특히 화이트 배경 + 굵은 컬러 stripe 같은 미드센추리 그래픽 카테고리(EN E5 류)에서 자주 발생.
+
+**증상 (실제 사례)**:
+- 다크 stripe와 다크 텍스트가 같은 영역에 → 텍스트 아래 절반이 stripe에 가려짐
+- stripe 위 invert(흰) 텍스트가 stripe 영역을 벗어나 흰 배경에 → 텍스트 안 보임
+- 좌측 column block이 헤드라인 좌측 끝과 겹쳐 첫 글자 가려짐
+
+**원인**:
+- 절대 위치 그래픽이 일반 흐름 텍스트의 실제 픽셀 위치와 동기화되지 않음 (텍스트는 line-height·font-size에 따라 동적으로 위치 결정)
+- `body { padding: 80px }` 안에 있는 텍스트와 `position: absolute; left: 0` 그래픽이 별개 좌표계
+- 한쪽이 변하면 다른 쪽도 정확히 따라가야 하는데 자동 계산 안 됨
+
+**필수 패턴**:
+
+1. **절대 위치 그래픽은 텍스트 영역과 명확히 분리된 좌표에만 배치**
+   - 텍스트 위쪽 띠 (top: 0 ~ 텍스트 시작 전)
+   - 텍스트 아래쪽 띠 (footer 위)
+   - 카드 가장자리 코너 (텍스트 영역과 안 겹침)
+   - **텍스트 중간 영역은 절대 위치 그래픽 금지**
+
+2. **stripe 안에 텍스트를 넣고 싶다면** — `position: absolute` 대신 **flex/grid 컨테이너 안 background-color로 구성**
+   ```css
+   /* ❌ 위치 동기화 안 됨 */
+   .stripe { position: absolute; top: 380px; height: 140px; background: #1A2E3F; }
+   h1 .invert { color: #FFFFFF; } /* stripe 영역에 들어가야 흰색이 보이는데 정렬 어려움 */
+
+   /* ✅ 텍스트와 배경이 함께 움직임 */
+   h1 .stack-dark {
+     display: block;
+     background: #1A2E3F; color: #FFFFFF;
+     padding: 8px 24px;
+     /* 텍스트와 배경이 동일 line-box, 충돌 없음 */
+   }
+   ```
+
+3. **line-height ≥ 1.0** (헤드라인) — 음수 간격 금지
+   - 0.92 같은 압축 line-height는 ascender(t·l·b·d·f·h·k)와 다음 줄 descender(g·p·q·y)·dot(i·j) 영역이 시각적으로 겹침
+   - 헤드 권장 1.0~1.2 (KR), 0.95~1.1 (EN, Inter Black 기준 — 단 0.95 미만 금지)
+   - 본문 1.4 이상
+
+4. **block·corner-shape 위치 사전 계산**
+   - 본문 텍스트가 `padding: 80px` 안에 그려지므로 `left ≤ 80px` 또는 `right ≤ 80px` 영역에만 절대 위치 block 배치 (즉 카드 가장자리 60~80px 띠 안에서만)
+   - 텍스트 영역(80~1000px 가로 범위) 안에 들어가는 block은 텍스트와 충돌
+
+5. **렌더 후 검수**
+   - 모든 텍스트와 인접 절대 위치 그래픽 요소 사이 **≥ 16px 시각 간격**
+   - 못 미치면 그래픽 위치 변경 또는 그래픽 제거
+
+**권장 안전 패턴 — stripe·block 그래픽이 강한 시리즈(E5 같은)**:
+- stripe: 텍스트 영역 위·아래 띠로만 (예: top: 0 ~ 140px, 또는 top: 800px ~ 940px)
+- block: 카드 가장자리 60~80px 폭 안에서만
+- 텍스트가 그래픽 위에 직접 올라가야 한다면 → flex/grid + background-color로 구성, position: absolute 회피
+
 ### 아이콘 사용 원칙 (Critical)
 본문 카드 안 작은 아이콘은 **반드시 한눈에 컨셉이 인식**되어야 한다. 즉흥적으로 그린 추상 도형 조합은 금지.
 
