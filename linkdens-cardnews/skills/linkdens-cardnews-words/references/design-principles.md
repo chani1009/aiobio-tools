@@ -287,6 +287,64 @@ cover 변형 1(좌·우 분할 + 우측 hero 박스)/변형 4(좌측 텍스트 +
 - KR 가장 긴 어절 7글자(예: "무서우신가요?") → 산출 = (480 − 24) ÷ (7 × 0.5) ≈ **130px**
 - 90% 적용 → 약 117px → **실제 96~104px가 안전**
 
+### 흰 배경 카드 안 박스 분리 (Critical)
+
+body 배경이 화이트(`#FFFFFF`) 또는 거의 화이트(off-white에 가까운 페일 톤)인 카드(특히 EN E5 / KR K4 카테고리)에서 컨텐츠 박스도 흰색으로 두면 **시각 분리가 안 되어 박스가 배경에 묻힘**. 옅은 border 하나로는 부족.
+
+**증상**:
+- 4분할 그리드에서 4개 흰 카드가 흰 배경에 떠 있는데 경계가 약해 큰 빈 영역처럼 보임
+- 콘텐츠 박스 안 정보가 카드라기보다 단순 텍스트 그룹처럼 인식됨
+- 정보 위계가 뭉개짐
+
+**원인**:
+- 카드 background와 body background의 명도/채도 차이 < 2% → 인접 시 분리 안 됨
+- `border: 1px solid rgba(...,0.16)` 같은 옅은 stroke만으로 부족
+
+**해결 (4가지 중 하나, 보통 둘 조합)**:
+
+1. **카드 background를 다른 톤** — 페일 베이지·페일 그레이·오프화이트로
+   ```css
+   body { background: #FFFFFF; }
+   .card { background: #F8F4ED; } /* 또는 #F4F1EB / #F0EAE0 */
+   ```
+
+2. **box-shadow로 떠 있는 효과**
+   ```css
+   .card {
+     background: #FFFFFF;
+     box-shadow: 0 4px 16px rgba(26,46,63,0.08);
+     /* 또는 진한 0 8px 24px rgba(0,0,0,0.10) */
+   }
+   ```
+
+3. **진한 border (배경과 명확한 대비)**
+   ```css
+   .card {
+     background: #FFFFFF;
+     border: 1.5px solid #1A2E3F; /* 다크 컬러로 carved out */
+   }
+   ```
+
+4. **body 배경을 살짝 톤 다운** — 화이트 대신 warm off-white·page-tint
+   ```css
+   body { background: #FCFAF7; } /* 또는 #FAF8F4 */
+   .card { background: #FFFFFF; }
+   ```
+
+**한 카드 안 4-grid 시각 변주 강화 (E5 류)**:
+4개 흰 카드 대신 **다크/화이트/컬러/화이트 시그재그**로 카테고리 자체 변주
+```css
+.card.s1 { background: #1A2E3F; color: #FFFFFF; } /* 다크 */
+.card.s2 { background: #FFFFFF; border: 1.5px solid #1A2E3F; }
+.card.s3 { background: #FF6B5A; color: #1A2E3F; } /* 컬러 풀 */
+.card.s4 { background: #FFFFFF; border: 1.5px solid #1A2E3F; }
+```
+
+**검수**:
+- 카드 경계가 30cm 거리에서 명확히 보이는가
+- 카드 안 정보가 "박스 그룹"으로 인식되는가
+- 인접 카드끼리 시각적으로 분리되는가
+
 ### 절대 위치 그래픽 ↔ 텍스트 충돌 방지 (Critical)
 
 stripe·block·corner-shape 같은 **절대 위치 그래픽 요소(`position: absolute`)** 와 일반 흐름의 텍스트가 동일 좌표 영역에 놓이면 시각 충돌·가독성 손상 발생. 특히 화이트 배경 + 굵은 컬러 stripe 같은 미드센추리 그래픽 카테고리(EN E5 류)에서 자주 발생.

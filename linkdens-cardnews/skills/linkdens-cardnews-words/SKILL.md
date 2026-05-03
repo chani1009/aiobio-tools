@@ -220,6 +220,7 @@ EN 카드 (영문은 단어 단위 wrap이 정상이므로 `word-break: normal` 
 - **수직 분배**: 헤더/본문/푸터 3-section 카드는 본문이 잔여 공간 중앙에 오도록 배치한다. 자세한 패턴은 `references/design-principles.md`의 "수직(상·하) 무게 균형" 참고
 - **Cover 좌·우 분할 헤드↔hero 겹침 방지**: 좌·우 분할 cover에서 좌측 텍스트와 우측 hero 박스가 시각적으로 겹치지 않도록 좌측 자식 `min-width: 0` + h1 폰트 사이즈 사전 계산 + column-gap ≥ 60px. 자세한 식·표준 사이즈는 `references/design-principles.md`의 "Cover 좌·우 분할 변형 — 헤드↔hero 겹침 방지" 참고
 - **절대 위치 그래픽 ↔ 텍스트 충돌 방지**: stripe·block 같은 `position: absolute` 그래픽은 텍스트 영역과 분리된 좌표(상·하단 띠 또는 카드 가장자리)에만 배치. 텍스트 위에 컬러 배경이 필요하면 절대 위치 대신 flex/grid + `background-color`. 헤드라인 line-height ≥ 1.0 (음수 간격 금지). 자세히는 `references/design-principles.md`의 "절대 위치 그래픽 ↔ 텍스트 충돌 방지"
+- **흰 배경 카드 안 박스 분리**: body가 화이트(또는 거의 화이트)인 시리즈에서 컨텐츠 카드도 화이트면 시각 분리 안 됨. 카드 background를 페일 톤(`#F8F4ED` 등)으로 바꾸거나, `box-shadow`로 떠 있는 효과 또는 진한 border, 또는 body 배경을 살짝 톤 다운. 4-grid는 다크/화이트/컬러 시그재그 변주도 가능. 자세히는 `references/design-principles.md`의 "흰 배경 카드 안 박스 분리"
 
 ## 로고
 LINK DENS 로고를 카드에 표기할 때는 **반드시 SVG 로고 파일을 사용**한다 (텍스트 "LINK DENS"를 직접 타이핑하지 않는다).
